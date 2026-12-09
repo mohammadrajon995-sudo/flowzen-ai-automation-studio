@@ -1,23 +1,46 @@
 import { createFileRoute } from "@tanstack/react-router";
+import { SvgFilters } from "@/components/flowzen/effects";
+import { Navbar } from "@/components/flowzen/navbar";
+import { Hero } from "@/components/flowzen/hero";
+import { Industries, ProblemSolution, Services, SpiralChannels, Workflow, WhyFlowzen } from "@/components/flowzen/sections";
+import { Demos } from "@/components/flowzen/demos";
+import { Contact, Footer } from "@/components/flowzen/contact";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+const title = "Flowzen — AI customer support, order collection & email automation";
+const description = "24/7 AI assistants that reply in Bangla, Banglish and English, collect orders into Google Sheets-ready rows, and draft emails you approve. Bangladesh & worldwide.";
+
 export const Route = createFileRoute("/")({
+  head: () => ({
+    meta: [
+      { title },
+      { name: "description", content: description },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-foreground focus:px-4 focus:py-2 focus:text-background">Skip to content</a>
+      <SvgFilters />
+      <Navbar />
+      <main id="main">
+        <Hero />
+        <ProblemSolution />
+        <Services />
+        <Workflow />
+        <Demos />
+        <SpiralChannels />
+        <Industries />
+        <WhyFlowzen />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
 }

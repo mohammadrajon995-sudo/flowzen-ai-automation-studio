@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Flowzen rules
+- All brand colors are tokens in src/styles.css (--brand-1..4, --ink*); components never hard-code colors. Why: owner picks the final palette later.
+- Effects live in src/components/flowzen/effects.tsx, are canvas/SVG/CSS only (no WebGL) and must respect prefers-reduced-motion. Why: performance and accessibility.
+- Contact form posts via src/lib/contact.functions.ts to the N8N_CONTACT_WEBHOOK_URL secret when set. Why: n8n integration point without exposing secrets.
+- Demo logic (src/lib/demo-bot.ts, demos.tsx) is local and illustrative only; never present it as a live integration.
