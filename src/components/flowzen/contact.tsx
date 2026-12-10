@@ -80,7 +80,7 @@ export function Footer() {
           <div className="mt-6"><GooeyButton href="#contact" variant="ink">Start a project</GooeyButton></div>
         </div>
         <nav aria-label="Footer"><p className="mb-3 font-display font-bold">Explore</p><ul className="space-y-2 text-sm text-muted-foreground">{NAV.map((n) => <li key={n.href}><a href={n.href} className="hover:text-foreground">{n.label}</a></li>)}</ul></nav>
-        <div><p className="mb-3 font-display font-bold">Contact</p><ul className="space-y-2 text-sm text-muted-foreground"><li>hello@flowzen.example</li><li>Dhaka, Bangladesh</li></ul></div>
+        <div><p className="mb-3 font-display font-bold">Contact</p><ul className="space-y-2 text-sm text-muted-foreground"><li>rajonfrelancer@gmail.com</li><li>Dhaka, Bangladesh</li></ul></div>
       </div>
       <p className="mx-auto mt-12 max-w-7xl px-5 text-xs text-muted-foreground">© {new Date().getFullYear()} Flowzen. All rights reserved.</p>
     </footer>
