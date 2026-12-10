@@ -32,5 +32,5 @@ use the editor.
 ## Flowzen rules
 - All brand colors are tokens in src/styles.css (--brand-1..4, --ink*); components never hard-code colors. Why: owner picks the final palette later.
 - Effects live in src/components/flowzen/effects.tsx, are canvas/SVG/CSS only (no WebGL) and must respect prefers-reduced-motion. Why: performance and accessibility.
-- Contact form posts via src/lib/contact.functions.ts to the N8N_CONTACT_WEBHOOK_URL secret when set. Why: n8n integration point without exposing secrets.
+- Contact form POSTs to the /api/contact server route (src/routes/api/contact.ts), which forwards to N8N_CONTACT_WEBHOOK_URL with N8N_CONTACT_WEBHOOK_SECRET in a header; success only on a 2xx from n8n. Why: secret stays server-side.
 - Demo logic (src/lib/demo-bot.ts, demos.tsx) is local and illustrative only; never present it as a live integration.

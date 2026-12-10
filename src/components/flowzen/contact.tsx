@@ -1,9 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { ArrowRight, Loader2, Mail } from "lucide-react";
 import { contactSchema, type ContactInput } from "@/lib/contact";
-import { submitContact } from "@/lib/contact.functions";
 import { DitherBurst, GooeyButton } from "./effects";
 import { Logo, NAV } from "./navbar";
 import { SectionHead } from "./sections";
@@ -16,9 +14,18 @@ export function Contact() {
   const [form, setForm] = useState<ContactInput>(empty);
   const [errors, setErrors] = useState<Errors>({});
   const [burst, setBurst] = useState(0);
-  const [result, setResult] = useState<null | { delivered: boolean }>(null);
-  const send = useServerFn(submitContact);
-  const m = useMutation({ mutationFn: send });
+  const [sent, setSent] = useState(false);
+  const m = useMutation({
+    mutationFn: async (data: ContactInput) => {
+      const res = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) });
+      const body = (await res.json().catch(() => null)) as { ok?: boolean; error?: string; fields?: Errors } | null;
+      if (!res.ok || !body?.ok) {
+        if (body?.fields) setErrors(body.fields);
+        throw new Error(body?.error ?? "Something went wrong. Please try again.");
+      }
+      return body;
+    },
+  });
   const set = (k: keyof ContactInput) => (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => setForm((f) => ({ ...f, [k]: e.target.value }));
   const onSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -30,8 +37,9 @@ export function Contact() {
       return;
     }
     setErrors({});
-    m.mutate({ data: p.data }, {
-      onSuccess: (r) => { if (r.ok) { setResult({ delivered: r.delivered }); setForm(empty); setBurst((b) => b + 1); } },
+    setSent(false);
+    m.mutate(p.data, {
+      onSuccess: () => { setSent(true); setForm(empty); setBurst((b) => b + 1); },
     });
   };
   const field = "w-full rounded-2xl border border-ink-foreground/20 bg-ink-foreground/5 px-4 py-3 text-ink-foreground placeholder:text-ink-muted";
@@ -66,8 +74,8 @@ export function Contact() {
               {m.isPending ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowRight className="h-4 w-4" />} Request my audit
             </button>
             <div role="status" aria-live="polite" className="text-sm">
-              {result && (result.delivered ? "Thanks! We received your request." : "Thanks — your details look good. (Form delivery isn't connected yet in this version.)")}
-              {(m.isError || m.data?.ok === false) && <span className="text-destructive">Something went wrong. Please try again.</span>}
+              {sent && "Thanks! We received your request."}
+              {m.isError && <span className="text-destructive">{m.error.message}</span>}
             </div>
           </div>
         </form>
