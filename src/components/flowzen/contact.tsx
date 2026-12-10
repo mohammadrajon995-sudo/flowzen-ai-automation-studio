@@ -57,8 +57,8 @@ export function Contact() {
           <div><label htmlFor="c-phone" className="mb-1.5 block text-sm">Phone / WhatsApp</label><input id="c-phone" maxLength={20} value={form.phone} onChange={set("phone")} className={field} {...aria("phone")} /><Err k="phone" /></div>
           <div><label htmlFor="c-biz" className="mb-1.5 block text-sm">Business name</label><input id="c-biz" maxLength={120} value={form.business} onChange={set("business")} className={field} /></div>
           <div className="md:col-span-2"><label htmlFor="c-svc" className="mb-1.5 block text-sm">Interested in</label>
-            <select id="c-svc" value={form.service} onChange={set("service")} className={cn(field, "appearance-none")}>
-              <option value="support">24/7 AI customer support</option><option value="orders">Lead & order collection</option><option value="email">AI email assistant & summaries</option><option value="not-sure">Not sure yet</option>
+            <select id="c-svc" value={form.service} onChange={set("service")} className={cn(field, "appearance-none [color-scheme:dark]")}>
+              <option value="support" className="bg-ink text-ink-foreground">24/7 AI customer support</option><option value="orders" className="bg-ink text-ink-foreground">Lead & order collection</option><option value="email" className="bg-ink text-ink-foreground">AI email assistant & summaries</option><option value="not-sure" className="bg-ink text-ink-foreground">Not sure yet</option>
             </select></div>
           <div className="md:col-span-2"><label htmlFor="c-msg" className="mb-1.5 block text-sm">What do you want to automate? *</label><textarea id="c-msg" rows={4} maxLength={1500} value={form.message} onChange={set("message")} className={field} {...aria("message")} /><Err k="message" /></div>
           <div className="flex flex-wrap items-center gap-4 md:col-span-2">
