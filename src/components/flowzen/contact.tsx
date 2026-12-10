@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useMutation } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { ArrowRight, Loader2 } from "lucide-react";
+import { ArrowRight, Loader2, Mail } from "lucide-react";
 import { contactSchema, type ContactInput } from "@/lib/contact";
 import { submitContact } from "@/lib/contact.functions";
 import { DitherBurst, GooeyButton } from "./effects";
@@ -44,6 +44,12 @@ export function Contact() {
         <div>
           <SectionHead invert kicker="Let's talk" title={<>Get a free <span className="font-serif font-normal italic">automation audit</span>.</>} sub="Tell us how customers reach you today. We'll map what can be automated and what should stay human — no obligation." />
           <ul className="space-y-2 text-sm text-ink-muted"><li>→ Reply within 1 business day</li><li>→ English or বাংলা, your choice</li><li>→ Bangladesh & international clients</li></ul>
+          <div className="mt-7">
+            <p className="text-xs uppercase tracking-widest text-ink-muted">Prefer email?</p>
+            <a href="mailto:rajonfrelancer@gmail.com" className="mt-2 inline-flex items-center gap-2 rounded-full border border-ink-foreground/20 px-4 py-2.5 text-sm text-ink-foreground transition-colors hover:bg-ink-foreground/10">
+              <Mail className="h-4 w-4" aria-hidden="true" /> rajonfrelancer@gmail.com
+            </a>
+          </div>
         </div>
         <form noValidate onSubmit={onSubmit} className="grid gap-4 rounded-[2rem] border border-ink-foreground/15 bg-ink/70 p-6 backdrop-blur md:grid-cols-2 md:p-8">
           <div><label htmlFor="c-name" className="mb-1.5 block text-sm">Name *</label><input id="c-name" maxLength={100} value={form.name} onChange={set("name")} className={field} {...aria("name")} /><Err k="name" /></div>
