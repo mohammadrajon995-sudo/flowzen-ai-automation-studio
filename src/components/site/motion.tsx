@@ -45,7 +45,7 @@ export function GooeyLink({ to, children, variant = "orange", className }: { to:
   const base = variant === "orange" ? "bg-orange text-foreground" : variant === "dark" ? "bg-foreground text-background" : "border border-foreground text-foreground";
   const blob = variant === "orange" ? "bg-orange-hover" : variant === "dark" ? "bg-orange" : "bg-foreground";
   return (
-    <Link to={to} className={cn("group relative isolate inline-flex h-12 items-center gap-2 overflow-hidden rounded-full px-6 text-sm font-semibold transition-colors", base, variant === "outline" && "hover:text-background", variant === "dark" && "hover:text-foreground", className)}>
+    <Link to={to as "/"} className={cn("group relative isolate inline-flex h-12 items-center gap-2 overflow-hidden rounded-full px-6 text-sm font-semibold transition-colors", base, variant === "outline" && "hover:text-background", variant === "dark" && "hover:text-foreground", className)}>
       <span aria-hidden className="pointer-events-none absolute inset-0 -z-10 [filter:url(#fz-goo)]">
         <span className={cn("absolute -bottom-6 left-1/4 h-8 w-8 rounded-full transition-transform duration-500 group-hover:scale-[7]", blob)} />
         <span className={cn("absolute -bottom-6 right-1/4 h-8 w-8 rounded-full transition-transform delay-75 duration-500 group-hover:scale-[7]", blob)} />
