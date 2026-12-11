@@ -3,6 +3,7 @@ import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export const NAV = [
+  { href: "#founder", label: "About Rajon" },
   { href: "#services", label: "Services" },
   { href: "#how", label: "How it works" },
   { href: "#demos", label: "Live demos" },
