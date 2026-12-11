@@ -2,12 +2,13 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SvgFilters } from "@/components/flowzen/effects";
 import { Navbar } from "@/components/flowzen/navbar";
 import { Hero } from "@/components/flowzen/hero";
+import { Founder } from "@/components/flowzen/founder";
 import { Industries, ProblemSolution, Services, SpiralChannels, Workflow, WhyFlowzen } from "@/components/flowzen/sections";
 import { Demos } from "@/components/flowzen/demos";
 import { Contact, Footer } from "@/components/flowzen/contact";
 
-const title = "Flowzen — AI customer support, order collection & email automation";
-const description = "24/7 AI assistants that reply in Bangla, Banglish and English, collect orders into Google Sheets-ready rows, and draft emails you approve. Bangladesh & worldwide.";
+const title = "Mohammad Rajon | AI Automation Engineer & Founder of Flowzen Studio";
+const description = "Meet Mohammad Rajon, AI Automation Engineer and founder of Flowzen Studio. Practical AI assistants, n8n workflows and business automation for Bangladesh and worldwide.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,6 +32,7 @@ function Index() {
       <Navbar />
       <main id="main">
         <Hero />
+        <Founder />
         <ProblemSolution />
         <Services />
         <Workflow />
