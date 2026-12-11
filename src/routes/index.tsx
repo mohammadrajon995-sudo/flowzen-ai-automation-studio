@@ -1,8 +1,8 @@
 import { useState, type FormEvent } from "react";
-import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Check, ChevronDown, CircleHelp, Code2, Mail, Menu, MessageCircle, Phone, ShieldCheck, Sparkles, Workflow, X, Zap } from "lucide-react";
+import { ArrowDown, ArrowRight, ArrowUpRight, Bot, Check, CircleHelp, Mail, Menu, MessageCircle, ShieldCheck, Sparkles, Workflow, X, Zap } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
-import { BRAND, CHALLENGES, FAQ, PROCESS, SERVICES, SOLUTIONS, TECH } from "@/components/site/data";
-import { AccordionItem, Eyebrow, GooeyLink, Reveal, SiteFilters } from "@/components/site/motion";
+import { BRAND, FAQ, PROCESS, SERVICES, SOLUTIONS, TECH } from "@/components/site/data";
+import { AccordionItem, Eyebrow, Reveal, SiteFilters } from "@/components/site/motion";
 import { WorkflowViz } from "@/components/site/workflow";
 
 const pageTitle = "Flowzen Studio | Intelligent Systems for Growing Businesses";
@@ -21,9 +21,10 @@ function HomePage() {
 
   async function submitContact(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const formElement = event.currentTarget;
     setFormState("sending");
     setFormMessage("");
-    const form = new FormData(event.currentTarget);
+    const form = new FormData(formElement);
     const payload = Object.fromEntries(form.entries());
     try {
       const response = await fetch("/api/contact", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(payload) });
@@ -31,7 +32,7 @@ function HomePage() {
       if (!response.ok || !result.ok) throw new Error(result.error || "We couldn't send your request.");
       setFormState("success");
       setFormMessage("Thanks — your project enquiry has been received.");
-      event.currentTarget.reset();
+      formElement.reset();
     } catch (error) {
       setFormState("error");
       setFormMessage(error instanceof Error ? error.message : "Something went wrong. Please email us directly.");
@@ -52,7 +53,7 @@ function HomePage() {
           <nav className="hidden items-center gap-8 md:flex" aria-label="Main navigation">
             {navItems.map((item) => <a key={item.href} href={item.href} className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">{item.label}</a>)}
           </nav>
-          <div className="hidden md:block"><GooeyLink to="/">{<>Let's talk <ArrowUpRight size={16} /></>}</GooeyLink></div>
+          <div className="hidden md:block"><a href="#contact" className="inline-flex h-12 items-center gap-2 rounded-full bg-orange px-6 text-sm font-bold transition-colors hover:bg-orange-hover">Let's talk <ArrowUpRight size={16} /></a></div>
           <button type="button" className="grid h-10 w-10 place-items-center rounded-full border border-border md:hidden" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen(!menuOpen)}>{menuOpen ? <X size={19} /> : <Menu size={19} />}</button>
         </div>
         {menuOpen && <nav className="border-t border-border bg-white px-5 py-4 md:hidden" aria-label="Mobile navigation">{navItems.map((item) => <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className="block border-b border-border py-3 text-sm font-medium">{item.label}</a>)}<a href="#contact" onClick={() => setMenuOpen(false)} className="mt-4 inline-flex rounded-full bg-orange px-5 py-3 text-sm font-semibold">Let's talk <ArrowUpRight size={16} className="ml-2" /></a></nav>}
