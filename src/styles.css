@@ -1,7 +1,4 @@
-/*
- * Flowzen Studio visual identity — deep navy, electric blue, white and a restrained gold accent.
- * The existing component system and layout remain intact; these tokens recolor the full site.
- */
+/* Flowzen Studio identity — owner-chosen Black & Orange light theme. Edit colors here only. */
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
@@ -48,88 +45,69 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --color-brand-1: var(--brand-1);
-  --color-brand-2: var(--brand-2);
-  --color-brand-3: var(--brand-3);
-  --color-brand-4: var(--brand-4);
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-ink-muted: var(--ink-muted);
-  --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --color-orange: var(--orange);
+  --color-orange-hover: var(--orange-hover);
+  --color-orange-soft: var(--orange-soft);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --font-mono: ui-monospace, SFMono-Regular, monospace;
 }
 
 :root {
-  color-scheme: dark;
-  --radius: 0.8rem;
-  --background: oklch(0.13 0.035 255);
-  --foreground: oklch(0.97 0.008 250);
-  --card: oklch(0.17 0.04 255);
-  --card-foreground: oklch(0.97 0.008 250);
-  --popover: oklch(0.17 0.04 255);
-  --popover-foreground: oklch(0.97 0.008 250);
-  --primary: oklch(0.68 0.2 250);
-  --primary-foreground: oklch(0.99 0 0);
-  --secondary: oklch(0.22 0.045 255);
-  --secondary-foreground: oklch(0.95 0.01 250);
-  --muted: oklch(0.2 0.04 255);
-  --muted-foreground: oklch(0.72 0.025 250);
-  --accent: oklch(0.24 0.05 255);
-  --accent-foreground: oklch(0.97 0.008 250);
-  --destructive: oklch(0.65 0.22 25);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.42 0.07 255 / 38%);
-  --input: oklch(0.35 0.05 255);
-  --ring: oklch(0.68 0.2 250);
-  --chart-1: oklch(0.68 0.2 250);
-  --chart-2: oklch(0.78 0.16 85);
-  --chart-3: oklch(0.7 0.15 185);
-  --chart-4: oklch(0.65 0.2 300);
-  --chart-5: oklch(0.72 0.18 35);
-  --sidebar: oklch(0.15 0.04 255);
-  --sidebar-foreground: oklch(0.97 0.008 250);
-  --sidebar-primary: oklch(0.68 0.2 250);
-  --sidebar-primary-foreground: oklch(0.99 0 0);
-  --sidebar-accent: oklch(0.22 0.045 255);
-  --sidebar-accent-foreground: oklch(0.97 0.008 250);
-  --sidebar-border: oklch(0.42 0.07 255 / 38%);
-  --sidebar-ring: oklch(0.68 0.2 250);
-  --brand-1: oklch(0.68 0.2 250);
-  --brand-2: oklch(0.56 0.19 255);
-  --brand-3: oklch(0.78 0.16 85);
-  --brand-4: oklch(0.88 0.08 85);
-  --ink: oklch(0.105 0.03 255);
-  --ink-foreground: oklch(0.97 0.008 250);
-  --ink-muted: oklch(0.74 0.025 250);
-  --gradient-brand: linear-gradient(120deg, oklch(0.72 0.19 245), oklch(0.58 0.2 255) 65%, oklch(0.78 0.16 85));
-  --shadow-float: 0 30px 70px -30px oklch(0.02 0.03 255 / 75%);
-}
+  color-scheme: light;
+  --radius: 0.5rem;
+  /* Brand palette */
+  --white: #ffffff;
+  --black: #101010;
+  --orange: #ff6b35;
+  --orange-hover: #e85d2a;
+  --orange-soft: #ffe9df;
+  --grey-soft: #f4f4f4;
+  --grey-text: #737373;
 
-.dark { color-scheme: dark; }
+  --background: var(--white);
+  --foreground: var(--black);
+  --card: var(--white);
+  --card-foreground: var(--black);
+  --popover: var(--white);
+  --popover-foreground: var(--black);
+  --primary: var(--orange);
+  --primary-foreground: var(--black);
+  --secondary: var(--grey-soft);
+  --secondary-foreground: var(--black);
+  --muted: var(--grey-soft);
+  --muted-foreground: var(--grey-text);
+  --accent: var(--orange-soft);
+  --accent-foreground: var(--black);
+  --destructive: #c62828;
+  --destructive-foreground: var(--white);
+  --border: #e5e5e5;
+  --input: #d4d4d4;
+  --ring: var(--orange);
+  --chart-1: var(--orange); --chart-2: var(--black); --chart-3: var(--grey-text); --chart-4: var(--orange-hover); --chart-5: var(--orange-soft);
+  --sidebar: var(--white); --sidebar-foreground: var(--black); --sidebar-primary: var(--orange); --sidebar-primary-foreground: var(--black);
+  --sidebar-accent: var(--grey-soft); --sidebar-accent-foreground: var(--black); --sidebar-border: #e5e5e5; --sidebar-ring: var(--orange);
+  --ink: var(--black);
+  --ink-foreground: var(--white);
+  --ink-muted: #a3a3a3;
+  --shadow-soft: 0 20px 50px -30px rgb(16 16 16 / 0.35);
+}
 
 @layer base {
   * { border-color: var(--color-border); }
   body { background-color: var(--color-background); color: var(--color-foreground); font-family: var(--font-sans); }
   html { scroll-behavior: smooth; }
-  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.03em; }
-  :focus-visible { outline: 2px solid var(--brand-1); outline-offset: 3px; }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.035em; }
+  :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
-@utility text-gradient-brand { background-image: var(--gradient-brand); background-clip: text; color: transparent; }
-@utility bg-gradient-brand { background-image: var(--gradient-brand); }
-@utility shadow-float { box-shadow: var(--shadow-float); }
-@utility grain {
-  background-image: radial-gradient(color-mix(in oklab, var(--foreground) 12%, transparent) 1px, transparent 1px);
-  background-size: 14px 14px;
-}
-@keyframes travel { from { offset-distance: 0%; } to { offset-distance: 100%; } }
-@keyframes flow-dash { to { stroke-dashoffset: -40; } }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@keyframes blink { 50% { opacity: 0; } }
-@keyframes float-y { 50% { transform: translateY(-10px); } }
+@utility shadow-soft { box-shadow: var(--shadow-soft); }
+@keyframes flow-dash { to { stroke-dashoffset: -24; } }
+@keyframes pulse-node { 50% { opacity: 0.35; } }
