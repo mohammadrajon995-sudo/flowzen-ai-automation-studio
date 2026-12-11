@@ -1,118 +1,71 @@
-import { useRef, useState } from "react";
-import { ArrowRight, Bot, CheckCheck, MessageCircle, Moon, PhoneMissed } from "lucide-react";
-import { GooeyButton, LiquidText } from "./effects";
-import { useFinePointer, useReducedMotion } from "@/hooks/use-motion";
+import { ArrowRight, Github, Linkedin, Sparkles, Workflow } from "lucide-react";
+import { GooeyButton } from "./effects";
 
-const chaos = [
-  { t: "Apu dam koto?? 🙏", s: "Messenger · 2h unanswered", r: "-rotate-3" },
-  { t: "Order dite chai, kivabe?", s: "WhatsApp · 5h unanswered", r: "rotate-2" },
-  { t: "Is COD available outside Dhaka?", s: "Website · seen, no reply", r: "-rotate-1" },
-  { t: "হ্যালো? কেউ আছেন?", s: "Messenger · 11:48 PM", r: "rotate-3" },
-];
-const calm = [
-  { t: "Price shared · order started", s: "Messenger · replied in 4s" },
-  { t: "Order #1042 logged to sheet", s: "WhatsApp · replied in 6s" },
-  { t: "COD confirmed, ৳130 delivery", s: "Website · replied in 3s" },
-  { t: "উত্তর দেওয়া হয়েছে (বাংলা)", s: "Messenger · 11:48 PM" },
-];
+const skills = ["n8n", "AI Agents", "Python", "JavaScript", "PostgreSQL", "REST APIs", "Webhooks"];
 
 export function Hero() {
-  const [split, setSplit] = useState(52);
-  const box = useRef<HTMLDivElement | null>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
-  const fine = useFinePointer();
-  const reduced = useReducedMotion();
-  const dragging = useRef(false);
-  const setFromX = (clientX: number) => {
-    const r = box.current?.getBoundingClientRect();
-    if (r) setSplit(Math.max(4, Math.min(96, ((clientX - r.left) / r.width) * 100)));
-  };
   return (
-    <section id="top" className="relative overflow-hidden pt-28 pb-20 md:pt-36">
-      <div aria-hidden className="grain absolute inset-0 opacity-60 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-      <div aria-hidden className="absolute -top-40 right-[-10%] h-[520px] w-[520px] rounded-full bg-brand-3/40 blur-3xl" />
-      <div className="relative mx-auto grid max-w-7xl gap-14 px-5 lg:grid-cols-[1.05fr_1fr] lg:items-center">
-        <div>
-          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-background/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.18em] text-muted-foreground">
-            <span className="h-2 w-2 rounded-full bg-brand-1" /> AI automation · Dhaka → worldwide
+    <section id="top" className="relative isolate overflow-hidden pb-16 pt-28 md:pb-24 md:pt-36">
+      <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_72%_42%,oklch(0.38_0.19_255/0.38),transparent_42%),linear-gradient(135deg,transparent_48%,oklch(0.25_0.12_255/0.24)_48.2%,transparent_68%)]" />
+      <div aria-hidden className="grain pointer-events-none absolute inset-0 -z-10 opacity-30" />
+      <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 lg:grid-cols-[1.08fr_0.92fr]">
+        <div className="relative z-10">
+          <p className="mb-6 inline-flex items-center gap-2 rounded-full border border-brand-1/50 bg-background/70 px-4 py-2 text-xs font-semibold tracking-wide text-foreground backdrop-blur">
+            <span className="h-2 w-2 rounded-full bg-brand-1 shadow-[0_0_14px_var(--brand-1)]" />
+            Founder · AI Automation Engineer
           </p>
-          <h1 className="text-[clamp(2.8rem,7vw,6.2rem)] leading-[0.9] font-extrabold">
-            Your business,
+          <h1 className="max-w-3xl text-[clamp(3rem,7vw,6.6rem)] font-extrabold leading-[0.91] tracking-[-0.055em]">
+            Mohammad Rajon
             <br />
-            <span className="font-serif text-[1.08em] font-normal italic tracking-normal">replying</span>{" "}
-            <LiquidText className="text-gradient-brand">at 3&nbsp;AM.</LiquidText>
+            <span className="text-gradient-brand">& Flowzen</span> Studio
           </h1>
-          <p className="mt-7 max-w-xl text-lg text-muted-foreground">
-            Flowzen builds AI assistants that answer customers in Bangla, Banglish and English, collect orders into tidy sheets, and draft your emails — while you sleep.
+          <p className="mt-7 max-w-2xl text-[clamp(1.2rem,2.4vw,1.8rem)] font-semibold leading-tight text-foreground/90">
+            Building smarter business systems with <span className="text-brand-1">AI automation.</span>
+          </p>
+          <p className="mt-5 max-w-xl text-base leading-7 text-muted-foreground md:text-lg">
+            I’m an AI Automation Engineer and the founder of Flowzen Studio. I design practical AI assistants, n8n workflows and connected systems that help businesses handle repetitive work and serve customers better.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <GooeyButton href="#contact">Book a free audit <ArrowRight className="h-4 w-4" /></GooeyButton>
-            <a href="#demos" className="inline-flex h-14 items-center rounded-full border border-foreground/20 px-7 font-semibold transition-colors hover:bg-foreground hover:text-background">Try the live demos</a>
+            <GooeyButton href="#demos">Explore my work <ArrowRight className="h-4 w-4" /></GooeyButton>
+            <a href="#founder" className="inline-flex h-14 items-center gap-2 rounded-full border border-foreground/25 px-7 font-semibold transition-colors hover:border-brand-1 hover:bg-brand-1/10">
+              <Sparkles className="h-4 w-4 text-brand-1" /> About Rajon
+            </a>
           </div>
-          <dl className="mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-border pt-6">
-            {[["24/7", "always on"], ["3", "languages"], ["0", "auto-sent emails"]].map(([a, b]) => (
-              <div key={b}><dt className="sr-only">{b}</dt><dd className="font-display text-3xl font-extrabold">{a}</dd><dd className="text-xs text-muted-foreground">{b}</dd></div>
-            ))}
-          </dl>
+          <div className="mt-10 flex flex-wrap gap-3 text-sm text-muted-foreground">
+            <a className="inline-flex items-center gap-2 transition-colors hover:text-foreground" href="https://github.com/mohammadrajon995-sudo" target="_blank" rel="noreferrer"><Github className="h-4 w-4" /> GitHub</a>
+            <span aria-hidden>·</span>
+            <a className="inline-flex items-center gap-2 transition-colors hover:text-foreground" href="https://www.linkedin.com/in/mohammad-rajon-103535451/" target="_blank" rel="noreferrer"><Linkedin className="h-4 w-4" /> LinkedIn</a>
+          </div>
         </div>
 
-        {/* Before/After + 3D parallax */}
-        <div
-          className="[perspective:1400px]"
-          onPointerMove={(e) => {
-            if (!fine || reduced) return;
-            const r = e.currentTarget.getBoundingClientRect();
-            setTilt({ x: ((e.clientY - r.top) / r.height - 0.5) * -8, y: ((e.clientX - r.left) / r.width - 0.5) * 10 });
-          }}
-          onPointerLeave={() => setTilt({ x: 0, y: 0 })}
-        >
-          <div className="relative transition-transform duration-300 ease-out [transform-style:preserve-3d]" style={{ transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)` }}>
-            <div aria-hidden className="absolute -inset-4 -z-10 rounded-[2.5rem] bg-gradient-brand opacity-30 blur-2xl" style={{ transform: "translateZ(-80px)" }} />
-            <div
-              ref={box}
-              className="relative h-[460px] touch-none overflow-hidden rounded-[2rem] border border-border shadow-float select-none"
-              onPointerDown={(e) => { dragging.current = true; e.currentTarget.setPointerCapture(e.pointerId); setFromX(e.clientX); }}
-              onPointerMove={(e) => dragging.current && setFromX(e.clientX)}
-              onPointerUp={() => (dragging.current = false)}
-            >
-              {/* AFTER (base) */}
-              <div className="absolute inset-0 bg-ink p-6 text-ink-foreground">
-                <div className="mb-5 flex items-center justify-between text-xs uppercase tracking-widest text-ink-muted">
-                  <span className="flex items-center gap-2"><Bot className="h-4 w-4" /> With Flowzen</span><span>all caught up</span>
+        <div className="relative mx-auto w-full max-w-[560px]">
+          <div aria-hidden className="absolute inset-[8%] rounded-full bg-brand-1/30 blur-[90px]" />
+          <div className="relative overflow-hidden rounded-[2rem] border border-brand-1/40 bg-[linear-gradient(145deg,oklch(0.18_0.055_255),oklch(0.11_0.035_255))] p-5 shadow-float md:p-7">
+            <div aria-hidden className="absolute -right-16 -top-20 h-72 w-72 rounded-full border border-brand-1/30 shadow-[0_0_70px_oklch(0.48_0.2_255/0.35)]" />
+            <div aria-hidden className="absolute -bottom-20 -left-16 h-64 w-64 rounded-full border border-brand-1/20" />
+            <div className="relative flex min-h-[390px] flex-col justify-between md:min-h-[470px]">
+              <div className="flex items-center justify-between gap-3">
+                <span className="rounded-full border border-brand-1/40 bg-brand-1/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-brand-1">Personal brand · 01</span>
+                <Workflow className="h-5 w-5 text-brand-1" />
+              </div>
+              <div className="relative mx-auto grid h-56 w-56 place-items-center rounded-full border border-brand-1/50 bg-[radial-gradient(circle,oklch(0.35_0.16_255/0.55),oklch(0.13_0.04_255)_68%)] shadow-[0_0_80px_oklch(0.45_0.2_255/0.35)] md:h-64 md:w-64">
+                <div className="absolute inset-3 rounded-full border border-dashed border-brand-1/40" />
+                <span className="font-display text-7xl font-extrabold tracking-[-0.08em] text-white md:text-8xl">MR<span className="text-brand-1">.</span></span>
+                <span className="absolute -bottom-3 rounded-full border border-brand-1/50 bg-background px-4 py-2 text-xs font-semibold text-foreground">Mohammad Rajon</span>
+              </div>
+              <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-brand-1">Founder & Builder</p>
+                  <p className="mt-1 text-2xl font-bold text-white">Flowzen Studio</p>
+                  <p className="mt-1 text-sm text-white/65">AI Automation & Software</p>
                 </div>
-                <ul className="ml-auto flex w-[85%] flex-col gap-3">
-                  {calm.map((c) => (
-                    <li key={c.t} className="flex items-center gap-3 rounded-2xl bg-ink-foreground/10 p-4 backdrop-blur" style={{ transform: "translateZ(30px)" }}>
-                      <CheckCheck className="h-5 w-5 shrink-0 text-brand-3" />
-                      <div className="min-w-0"><p className="truncate font-medium">{c.t}</p><p className="text-xs text-ink-muted">{c.s}</p></div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              {/* BEFORE (clipped) */}
-              <div className="absolute inset-0 bg-muted p-6" style={{ clipPath: `inset(0 ${100 - split}% 0 0)` }}>
-                <div className="mb-5 flex items-center justify-between text-xs uppercase tracking-widest text-muted-foreground">
-                  <span className="flex items-center gap-2"><PhoneMissed className="h-4 w-4" /> Without</span><span>37 unread</span>
+                <div className="flex flex-wrap gap-2 sm:max-w-[210px] sm:justify-end">
+                  {skills.map((skill) => <span key={skill} className="rounded-full border border-white/15 bg-white/5 px-3 py-1.5 text-xs text-white/80">{skill}</span>)}
                 </div>
-                <ul className="flex w-[85%] flex-col gap-3">
-                  {chaos.map((c) => (
-                    <li key={c.t} className={`flex items-center gap-3 rounded-2xl border border-border bg-background p-4 ${c.r}`}>
-                      <MessageCircle className="h-5 w-5 shrink-0 text-muted-foreground" />
-                      <div className="min-w-0"><p className="truncate font-medium">{c.t}</p><p className="text-xs text-destructive">{c.s}</p></div>
-                    </li>
-                  ))}
-                </ul>
-                <p className="absolute bottom-6 left-6 flex items-center gap-2 text-sm text-muted-foreground"><Moon className="h-4 w-4" /> Customers leave when nobody answers.</p>
               </div>
-              {/* handle */}
-              <div aria-hidden className="absolute inset-y-0 w-0.5 bg-background" style={{ left: `${split}%` }}>
-                <span className="absolute top-1/2 left-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-background font-mono text-xs font-bold text-foreground shadow-float">⟷</span>
-              </div>
-              <label className="sr-only" htmlFor="hero-compare">Compare before and after Flowzen</label>
-              <input id="hero-compare" type="range" min={4} max={96} value={Math.round(split)} onChange={(e) => setSplit(Number(e.target.value))} className="peer absolute bottom-0 left-0 h-1 w-full opacity-0 focus:opacity-100" />
             </div>
-            <p className="mt-4 text-center text-xs text-muted-foreground">Drag to compare · illustrative example</p>
           </div>
+          <p className="mt-3 text-center text-xs text-muted-foreground">A personal brand built around real skills, practical work and honest progress.</p>
         </div>
       </div>
     </section>
